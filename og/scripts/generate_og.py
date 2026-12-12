@@ -106,6 +106,7 @@ SECTION_DEFAULTS = {
     "library": ("LIBRARY", "library"),
     "articles": ("ARTICLES", "articles"),
     "news": ("NEWSROOM", "news"),
+    "sheets": ("SOURCE SHEETS", "articles"),
     "sources": ("SOURCES", "section"),
     "section": ("SECTION", "section"),
     "default": ("WHEEL OF HEAVEN", "default"),
@@ -118,6 +119,7 @@ SECTION_LABEL_KEYS = {
     "library": "navbarLibrary",
     "articles": "navbarArticles",
     "news": "navbarNews",
+    "sheets": "librarySourceSheets",
     "sources": "navbarSources",
 }
 
