@@ -1250,6 +1250,32 @@ images:
     grain_intensity: 0.0
     enabled: true
 
+  # Andrews AFB airdrome officer's report, July 20, 1952 (DOW-UAP-D215,
+  # p. 10). Document scan.
+  - filename: "news/pursue-09-andrews-airdrome-officer-report-1952.jpg"
+    output_name: "pursue-09-andrews-airdrome-officer-report-1952"
+    category: "news"
+    quality: 88
+    grain_intensity: 0.0
+    enabled: true
+
+  # FAA SkyWatch Incident Report, W72, Nov 24, 2015 (FAA-UAP-D001), cropped
+  # to the filled upper part of the page.
+  - filename: "news/pursue-09-faa-skywatch-w72-2015.jpg"
+    output_name: "pursue-09-faa-skywatch-w72-2015"
+    category: "news"
+    quality: 88
+    grain_intensity: 0.0
+    enabled: true
+
+  # AARO memorandum for record, smoke-like object, 2026 (DOW-UAP-D276, p. 1).
+  - filename: "news/pursue-09-aaro-smoke-object-memorandum-2026.jpg"
+    output_name: "pursue-09-aaro-smoke-object-memorandum-2026"
+    category: "news"
+    quality: 88
+    grain_intensity: 0.0
+    enabled: true
+
 # Global settings (used as defaults when not specified per image)
 global_settings:
   quality: 80
