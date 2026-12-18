@@ -287,6 +287,34 @@ Tone: Comparative, respectful, scholarly, pluralistic.
 Avoid: devotional halos, worship scene, caricatures, exact sacred iconography, text, logos, watermark, offensive depiction, making Muhammad's face central or explicit, cartoon style.
 ```
 
+### Robot (attendant on the Elohim's planet)
+
+Filename: `portraits/robot-attendant.png`
+Wiki page: none
+Library roles: speaker in ETTMTTP chapter 2 (units 2:86 and 2:93).
+Alt text: `Conceptual editorial portrait of one of the biological robots on the Elohim's planet: a tall, dark-haired, beardless man with a small blue stone between the eyes.`
+
+Source (ETTMTTP chapter 2, French copy text):
+
+- 2:84: « Il était très grand et très beau, brun et au visage imberbe et sportif. »
+- 2:54: robots, men and women, are all recognisable by « la petite pierre bleue qu'ils portent […] entre les yeux ».
+- 2:77–80: they are made in a machine (skin forms over flesh), so they are biological and fully human-looking, not mechanical. The stone is the only visible sign.
+
+Prompt:
+
+```text
+Use case: stylized-concept
+Asset type: wiki/library portrait metadata image, square 1:1
+Primary request: Create an original editorial portrait of one of the biological robots who serve on the planet of the Elohim, as described in Raël's 1975 account: a fully human-looking attendant made in a machine, not a mechanical robot.
+Subject: A very tall, handsome young man with short dark-brown hair, a clean-shaven athletic face and calm attentive eyes, inclining his head slightly in a respectful greeting. A small smooth blue stone sits on the forehead exactly between the eyes, the only sign of what he is. He is clearly a normal Earth-human type, taller and broader than the Eloha figures, with none of their pale olive skin or large almond-shaped eyes.
+Clothing: simple seamless light-gray or white garment in the same design language as the Eloha portraits, without role accents.
+Scene/backdrop: Bright, quiet interior of the Elohim's world: soft curved walls, warm natural light, a hint of garden through a large opening.
+Style/medium: Cohesive editorial painted portrait, semi-realistic, restrained scholarly wiki tone, natural anatomy, subtle fine grain, consistent with the Rael, Yahweh, Lucifer, Satan and Elohim portraits.
+Composition/framing: Square 1:1 crop, chest-up, subject centred with generous headroom, the blue stone readable at small thumbnail size.
+Tone: calm, courteous, serviceable, humane; not menacing, not uncanny.
+Constraints: no metal, circuitry, visible seams, glowing eyes, android or cyborg tropes, halo, religious symbols, text, logo, watermark.
+```
+
 ## Future Manifest Entries
 
 Add these only after the files exist under `data-images/raw/portraits/`.
@@ -319,6 +347,11 @@ Add these only after the files exist under `data-images/raw/portraits/`.
     grain_intensity: 0.03
 
   - filename: "portraits/prophetic-lineage.png"
+    category: "wiki"
+    quality: 88
+    grain_intensity: 0.03
+
+  - filename: "portraits/robot-attendant.png"
     category: "wiki"
     quality: 88
     grain_intensity: 0.03

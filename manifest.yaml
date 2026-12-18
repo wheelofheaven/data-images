@@ -1000,6 +1000,12 @@ images:
     quality: 88
     grain_intensity: 0.03
 
+  # Speaker portrait → ETTMTTP 2:86, 2:93 (the Robot)
+  - filename: "portraits/robot-attendant.png"
+    category: "wiki"
+    quality: 88
+    grain_intensity: 0.03
+
   # Place portrait → Eden wiki entry
   - filename: "portraits/eden-garden-v1.png"
     category: "wiki"
