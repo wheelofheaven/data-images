@@ -1006,6 +1006,43 @@ images:
     quality: 88
     grain_intensity: 0.03
 
+  # Interpretive portraits for the wiki
+  - filename: "portraits/moses.png"
+    output_name: "moses-portrait-v1"
+    category: "wiki"
+    quality: 88
+    grain_intensity: 0.03
+
+  - filename: "portraits/jesus.png"
+    output_name: "jesus-portrait-v1"
+    category: "wiki"
+    quality: 88
+    grain_intensity: 0.03
+
+  - filename: "portraits/abraham.png"
+    output_name: "abraham-portrait-v1"
+    category: "wiki"
+    quality: 88
+    grain_intensity: 0.03
+
+  - filename: "portraits/noah.png"
+    output_name: "noah-portrait-v1"
+    category: "wiki"
+    quality: 88
+    grain_intensity: 0.03
+
+  - filename: "portraits/elijah.png"
+    output_name: "elijah-portrait-v1"
+    category: "wiki"
+    quality: 88
+    grain_intensity: 0.03
+
+  - filename: "portraits/ezekiel.png"
+    output_name: "ezekiel-portrait-v1"
+    category: "wiki"
+    quality: 88
+    grain_intensity: 0.03
+
   # Place portrait → Eden wiki entry
   - filename: "portraits/eden-garden-v1.png"
     category: "wiki"
