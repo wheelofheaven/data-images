@@ -1,4 +1,11 @@
-# Wheel of Heaven Image Assets
+<p align="center">
+  <a href="https://github.com/wheelofheaven/data-images#readme">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
+      <img alt="Wheel of Heaven image pipeline: source art in, AVIF and WebP out" src=".github/assets/banner-light.png" width="100%">
+    </picture>
+  </a>
+</p>
 
 Image assets and processing pipeline for the [Wheel of Heaven](https://www.wheelofheaven.world) project.
 
