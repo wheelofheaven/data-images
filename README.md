@@ -128,6 +128,8 @@ For the full image-pipeline reference (processing config, format outputs, deploy
 
 ## License
 
-- Original artwork: CC0-1.0 (Public Domain)
-- AI-generated images: Subject to generator terms
-- Third-party images: See individual metadata for attribution
+- Scripts, documentation, diagrams and original drawings: CC0-1.0
+- AI-generated images: CC0-1.0 for any rights Wheel of Heaven holds; the terms of the generator may also apply
+- Book covers and other third-party images: rights stay with their owners
+
+See [LICENSE](LICENSE).
