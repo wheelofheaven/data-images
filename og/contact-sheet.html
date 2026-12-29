@@ -1,112 +1,235 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>OG image contact sheet — Wheel of Heaven</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Share cards · Wheel of Heaven</title>
 <style>
   :root {
-    --bg: #0d1117;
-    --panel: #161b22;
-    --border: #30363d;
-    --text: #e6edf3;
-    --muted: #8b949e;
-    --accent: #79c0ff;
+    color-scheme: light dark;
+    --paper: #faf9f5; --ink: #141e24; --sub: #545c60; --edge: #dcdcd4;
+    --rainbow: linear-gradient(90deg,#fde4cf,#f1c0e8,#cfbaf0,#a3c4f3,#90dbf4,#98f5e1,#b9fbc0);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #10151c; --ink: #faf9f5; --sub: #bcc2cb; --edge: #3c4552; }
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
-  header { padding: 1.5rem 2rem; border-bottom: 1px solid var(--border); position: sticky; top: 0;
-    background: rgba(13, 17, 23, 0.92); backdrop-filter: blur(8px); z-index: 10; }
-  header h1 { margin: 0 0 0.25rem; font-size: 1.25rem; font-weight: 600; }
-  header p { margin: 0; color: var(--muted); font-size: 0.875rem; }
-  .controls { margin-top: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
-  .controls button { background: var(--panel); color: var(--text); border: 1px solid var(--border);
-    border-radius: 6px; padding: 0.35rem 0.75rem; font-size: 0.8125rem; cursor: pointer;
-    font-family: inherit; }
-  .controls button:hover { border-color: var(--accent); color: var(--accent); }
-  .controls button.active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
-  main { padding: 2rem; }
-  section { margin-bottom: 2.5rem; }
-  section h2 { margin: 0 0 1rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em;
-    color: var(--muted); font-weight: 600; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(480px, 1fr)); gap: 1.25rem; }
-  figure { margin: 0; background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
-    overflow: hidden; }
-  figure img { display: block; width: 100%; height: auto; }
-  figcaption { padding: 0.5rem 0.75rem; font-family: ui-monospace, "SF Mono", Menlo, monospace;
-    font-size: 0.75rem; color: var(--muted); border-top: 1px solid var(--border);
-    display: flex; justify-content: space-between; align-items: center; }
-  figcaption a { color: var(--accent); text-decoration: none; }
-  figcaption a:hover { text-decoration: underline; }
-  body.compact .grid { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 0.75rem; }
-  body.full .grid { grid-template-columns: 1fr; max-width: 1200px; margin: 0 auto; }
+  [hidden] { display: none !important; }
+  body { margin: 0; color: var(--ink); background: var(--paper); font: 17px/1.42 Firmament, system-ui, sans-serif; }
+  body::before { content: ""; display: block; height: 5px; background: var(--rainbow); }
+  header, main, footer { width: min(1200px, 91%); margin: auto; }
+  .row, nav, form, .tools, .legend { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+  .row, .legend { justify-content: space-between; }
+  header { padding-block: clamp(1.2rem, 3vw, 2.75rem) 1.2rem; }
+  .identity { display: flex; gap: 5px; align-items: center; font: 700 1.2rem Lead, system-ui, sans-serif; }
+  .identity svg:first-child { width: 40px; height: 40px; }
+  .identity svg:last-child { width: 178px; }
+  h1 { margin: 1.5rem 0 .5rem; font: 700 clamp(2.4rem, 5vw, 4.1rem)/1.04 Lead, system-ui, sans-serif; letter-spacing: -.055em; }
+  .info { color: var(--sub); margin: .6rem 0 0; }
+  .small, .legend { color: var(--sub); font: 400 .79rem/1.4 Meta, ui-monospace, monospace; }
+  .small { text-transform: uppercase; letter-spacing: .07em; }
+  a { color: inherit; text-underline-offset: .2em; }
+  input, button, select { min-height: 46px; color: inherit; background: var(--paper); font: inherit; padding: .55rem .9rem; border-radius: 9px; border: 1px solid var(--edge); }
+  select, button { cursor: pointer; }
+  button:not(:disabled):hover, select:hover, input:hover { border-color: var(--ink); }
+  button:disabled { opacity: .44; cursor: default; }
+  :focus-visible { outline: 3px solid #698bed; outline-offset: 3px; }
+  .tools { padding-block: .85rem; border-block: 1px solid var(--edge); }
+  form { flex: 1 1 480px; }
+  input { min-width: 12rem; flex: 1 1 200px; }
+  #view { background-color: var(--ink); color: var(--paper); }
+  #results { scroll-margin-top: 1.5rem; padding-block: 1.1rem; }
+  #gallery { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(var(--width),100%),var(--width))); justify-content: space-evenly; gap: 2rem 1.25rem; }
+  article { min-width: 0; max-width: 100%; }
+  h2 { margin: 0 0 .6rem; font: 700 1.16rem/1.25 Lead, system-ui, sans-serif; letter-spacing: -.02em; overflow-wrap: anywhere; }
+  article .legend { padding-bottom: .35rem; }
+  figure { margin: 0; min-width: 0; }
+  figcaption { font-size: .92rem; margin: 0 0 .4rem; color: var(--sub); }
+  figure a { display: block; border-radius: 8px; }
+  img { display: block; width: 100%; aspect-ratio: 1200/630; object-fit: cover; border-radius: 8px; outline: 1px solid var(--edge); background: var(--edge); }
+  #gallery.compare { display: block; }
+  .compare article { border-bottom: 1px solid var(--edge); padding: 1.35rem 0; display: grid; grid-template-columns: minmax(180px,1fr) minmax(0,var(--width)) minmax(0,var(--width)); gap: 1.35rem; }
+  .compare article:first-child { padding-top: .5rem; }
+  .compare .legend { justify-content: flex-start; gap: .85rem; }
+  .compare h2 { font-size: clamp(1.25rem, 2.4vw, 1.8rem); }
+  #gallery:not(.compare):has(article:only-child) { grid-template-columns: minmax(0, min(100%, calc(2 * var(--width)))); }
+  .page { font-size: .91rem; color: var(--sub); }
+  footer { padding-block: 2rem 4rem; }
+  @media (max-width: 960px) {
+    .compare article { grid-template-columns: repeat(2, minmax(0, var(--width))); justify-content: center; gap: .8rem 1rem; }
+    .compare .heading { grid-column: 1/-1; }
+    .compare .legend { flex-direction: row; }
+    h2 { margin-bottom: 0; }
+    #gallery:not(.compare) h2 { margin-bottom: .7rem; }
+  }
+  @media (max-width: 620px) {
+    header { padding-block: 1rem .5rem; }
+    header .row { gap: .3rem .6rem; }
+    h1 { font-size: 2rem; margin: .6rem 0 .3rem; }
+    header .info { display: none; }
+    #status { font-size: .72rem; }
+    .identity svg:first-child { width: 32px; height: 32px; }
+    .identity svg:last-child { width: 148px; }
+    .compare article { grid-template-columns: minmax(0, var(--width)); }
+    .compare figure:last-child { grid-row: 2; }
+    .tools, form { gap: .4rem; }
+    .tools { padding-block: .6rem; }
+    .tools select { flex: 1 1 0; min-width: 0; padding-inline: .5rem; }
+    form { display: grid; grid-template-columns: 1fr 1fr; }
+    input { width: 100%; min-width: 0; grid-column: 1/-1; }
+    #results { font-size: .9rem; padding: .55rem 0; }
+    nav { gap: .4rem; }
+    nav button { padding: .4rem .65rem; }
+    #gallery:not(.compare) article { margin: auto; width: min(100%,var(--width)); }
+  }
 </style>
 </head>
-<body>
+<body id="top">
 <header>
-  <h1>OG image contact sheet</h1>
-  <p>17 generated images · 1200&times;630 PNG · <code>processed/og/</code></p>
-  <div class="controls">
-    <button data-size="compact">Compact</button>
-    <button data-size="default" class="active">Default</button>
-    <button data-size="full">Full width</button>
-  </div>
+  <div class="row"><div class="identity" aria-label="Wheel of Heaven">Wheel of Heaven</div><span class="small" id="status">Local preview</span></div>
+  <h1>Share cards</h1>
+  <p class="info" id="intro">Run <code>mise run samples</code> in <code>data-images/og</code> to populate this gallery.</p>
 </header>
-<main id="sheet"></main>
+<main>
+  <div class="tools" hidden>
+    <form role="search">
+      <select aria-label="Language" id="language"></select>
+      <select aria-label="Collection" id="section"></select>
+      <input type="search" id="query" placeholder="Search titles and paths" aria-label="Search titles and paths" dir="auto">
+    </form>
+    <select aria-label="Preview mode" id="view" hidden>
+      <option value="compare">Side by side</option>
+      <option value="new">New cards</option>
+      <option value="old">Previous cards</option>
+    </select>
+    <select aria-label="Preview width" id="width">
+      <option value="360">Feed · 360 px</option>
+      <option value="270">Small · 270 px</option>
+      <option value="485">Large · 485 px</option>
+    </select>
+  </div>
+  <div class="row" id="results"><span id="count" aria-live="polite"></span><nav aria-label="Go to page"></nav></div>
+  <section id="gallery" aria-label="Share card previews"></section>
+</main>
+<footer class="row"><a href="#top">Back to top ↑</a><nav aria-label="More pages"></nav></footer>
+<script src="processed/gallery.js"></script>
 <script>
-  const images = [
-    { section: "default", file: "default/index.png" },
-    { section: "articles", file: "articles/index.png" },
-    { section: "articles", file: "articles/example-explainer.png" },
-    { section: "wiki", file: "wiki/index.png" },
-    { section: "wiki", file: "wiki/elohim.png" },
-    { section: "library", file: "library/index.png" },
-    { section: "library", file: "library/the-book-which-tells-the-truth.png" },
-    { section: "news", file: "news/index.png" },
-    { section: "news", file: "news/pursue-release-01-uap-files.png" },
-    { section: "timeline", file: "timeline/index.png" },
-    { section: "timeline", file: "timeline/age-of-aquarius.png" },
-    { section: "sources", file: "sources/index.png" },
-    { section: "section", file: "section/about.png" },
-    { section: "section", file: "section/contributing.png" },
-    { section: "section", file: "section/faq.png" },
-    { section: "section", file: "section/map.png" },
-    { section: "section", file: "section/read.png" },
-  ];
-
-  const grouped = images.reduce((acc, img) => {
-    (acc[img.section] = acc[img.section] || []).push(img);
-    return acc;
-  }, {});
-
-  const main = document.getElementById("sheet");
-  for (const [section, items] of Object.entries(grouped)) {
-    const sec = document.createElement("section");
-    sec.innerHTML = `<h2>${section} &middot; ${items.length}</h2>`;
-    const grid = document.createElement("div");
-    grid.className = "grid";
-    for (const img of items) {
-      const src = `processed/og/${img.file}`;
-      grid.insertAdjacentHTML("beforeend", `
-        <figure>
-          <a href="${src}" target="_blank"><img src="${src}" alt="${img.file}" loading="lazy"></a>
-          <figcaption>
-            <span>${img.file}</span>
-            <a href="${src}" target="_blank">open ↗</a>
-          </figcaption>
-        </figure>`);
-    }
-    sec.appendChild(grid);
-    main.appendChild(sec);
+if (window.ogCards?.length) {
+  const cards = window.ogCards;
+  const get = id => document.getElementById(id);
+  const el = (type, text) => {
+    const element = document.createElement(type);
+    if (text) element.textContent = text;
+    return element;
+  };
+  const names = {en:'English',de:'Deutsch',es:'Español',fr:'Français',he:'עברית',ja:'日本語',
+    ko:'한국어',ru:'Русский',zh:'简体中文','zh-Hant':'繁體中文'};
+  const groups = {default:'Homepage',section:'Standalone pages',articles:'Writing',news:'Newsroom',
+    sheets:'Source sheets',author:'Author',wiki:'Wiki',library:'Library',timeline:'Timeline',
+    sources:'Sources',datasets:'Datasets',publishing:'Publishing',contributors:'Contributors',
+    topics:'Topics',read:'Read',listen:'Listen'};
+  const comparing = cards.every(card => card.before);
+  const lang = get('language'), section = get('section'), search = get('query'), view = get('view');
+  const width = get('width'), gallery = get('gallery'), results = get('results');
+  const params = new URLSearchParams(location.search);
+  const normalized = s => s.toLowerCase().normalize('NFD').replace(/\p{Mark}/gu, '');
+  for (const card of cards) {
+    [card.lang, card.group] = card.key.split('/');
+    card.search = normalized([card.title,card.alt,card.key,card.route].join(' '));
   }
-
-  document.querySelectorAll(".controls button").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".controls button").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      document.body.className = btn.dataset.size === "default" ? "" : btn.dataset.size;
-    });
-  });
+  function options(select, pairs, value) {
+    select.replaceChildren(...pairs.map(([key,label]) => new Option(label, key)));
+    if (pairs.some(([k]) => k === value)) select.value = value;
+  }
+  const available = new Set(cards.map(c => c.lang));
+  options(lang, [...Object.entries(names).filter(([key]) => available.has(key)),['all','All languages']], params.get('lang'));
+  search.value = params.get('q') || '';
+  function collections(value) {
+    const chosen = cards.filter(c => lang.value === 'all' || c.lang === lang.value);
+    const list = new Set(chosen.map(c => c.group));
+    const pairs = [['all','All sections'],...Object.entries(groups).filter(([k]) => list.has(k))];
+    if (chosen.some(c => c.sample)) pairs.unshift(['picks','Highlights']);
+    options(section, pairs, value);
+  }
+  collections(params.get('section') || (search.value ? 'all' : 'picks'));
+  view.hidden = !comparing;
+  view.value = comparing && ['old','new','compare'].includes(params.get('view')) ? params.get('view') : comparing ? 'compare' : 'new';
+  if (['270','360','485'].includes(params.get('width'))) width.value = params.get('width');
+  document.querySelector('.tools').hidden = false;
+  const fmt = n => n.toLocaleString('en-US');
+  get('intro').textContent = fmt(cards.length) + ' previews in ' + available.size +
+    (available.size === 1 ? ' language. ' : ' languages. ') + 'Select any image to open the original file.';
+  const link = (href, text) => Object.assign(el('a',text), {href, target:'_blank', rel:'noopener noreferrer'});
+  function figure(card, previous, caption) {
+    const figure = el('figure');
+    if (caption) figure.append(el('figcaption', caption));
+    const href = previous ? 'before/' + card.before : 'processed/' + (card.after || 'og/' + card.key + '.jpg');
+    const picture = link(href);
+    const img = Object.assign(el('img'), {alt:previous ? card.oldalt || card.title : card.alt, loading:'lazy', decoding:'async', src:href});
+    img.lang = card.lang;
+    picture.append(img);
+    figure.append(picture);
+    return figure;
+  }
+  function entry(card) {
+    const article = el('article'), heading = el('div'), legend = el('div'), h2 = el('h2',card.title);
+    heading.className = 'heading';
+    legend.className = 'legend';
+    h2.lang = card.lang;
+    h2.dir = 'auto';
+    legend.append(el('span', (groups[card.group] || card.group) + ' / ' + card.lang));
+    if (card.route) {
+      const target = link('https://www.wheelofheaven.world' + card.route,'Page ↗');
+      target.setAttribute('aria-label', 'Open page for ' + card.title);
+      legend.append(target);
+    }
+    heading.append(legend,h2);
+    article.append(heading);
+    const both = view.value === 'compare';
+    const crop = card.before?.startsWith('wiki/');
+    if (view.value !== 'new') article.append(figure(card,true,crop ? 'Previous · simulated wide crop' : both ? 'Previous' : ''));
+    if (view.value !== 'old') article.append(figure(card,false,both ? card.group === 'publishing' ? 'Retained cover' : 'New' : ''));
+    return article;
+  }
+  let page = Math.max(1,parseInt(params.get('p'),10) || 1);
+  function render(reset = false) {
+    const q = normalized(search.value.trim());
+    const selected = cards.filter(c => (lang.value === 'all' || lang.value === c.lang) &&
+      (section.value === 'all' || (section.value === 'picks' ? c.sample : c.group === section.value)) && (!q || c.search.includes(q)));
+    const both = view.value === 'compare', size = both ? 12 : 24;
+    const pages = Math.max(1, Math.ceil(selected.length/size));
+    page = reset ? 1 : Math.min(pages,page);
+    const first = (page-1)*size;
+    gallery.className = both ? 'compare' : '';
+    gallery.style.setProperty('--width', width.value + 'px');
+    gallery.replaceChildren(...selected.slice(first,first+size).map(entry));
+    get('count').textContent = selected.length ? fmt(first+1) + '–' + fmt(Math.min(first+size,selected.length)) +
+      ' of ' + fmt(selected.length) : 'No previews match these filters.';
+    for (const nav of document.querySelectorAll('nav')) {
+      nav.replaceChildren();
+      if (pages === 1) continue;
+      for (const [step,label] of [[-1,'← Previous'],[1,'Next →']]) {
+        const button = el('button',label);
+        button.disabled = step === -1 ? page === 1 : page === pages;
+        button.onclick = () => { page += step; render(); results.scrollIntoView(); };
+        nav.append(button);
+      }
+    }
+    if (location.protocol.startsWith('http')) {
+      const query = new URLSearchParams({lang:lang.value, section:section.value, view:view.value, width:width.value});
+      if (q) query.set('q',search.value);
+      if (page > 1) query.set('p',page);
+      history.replaceState(null,'','?' + query);
+    }
+  }
+  document.querySelector('form').onsubmit = e => e.preventDefault();
+  lang.onchange = () => { collections(section.value); render(true); };
+  section.onchange = view.onchange = () => render(true);
+  width.onchange = () => render();
+  search.oninput = () => { if (section.value === 'picks' && search.value) section.value = 'all'; render(true); };
+  render();
+}
 </script>
 </body>
 </html>

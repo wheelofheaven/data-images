@@ -19,33 +19,33 @@ description = "Show what would be rendered"
 run = "source venv/bin/activate && python scripts/generate_og.py --dry-run"
 
 [tasks.samples]
-description = "Render only the 17 first-pass sample entries"
+description = "Render the manifest sample selection in each available language"
 run = "source venv/bin/activate && python scripts/generate_og.py --samples-only --force"
 
 [tasks.samples-dry-run]
-description = "Show the 17 sample entries that would be rendered"
-run = "source venv/bin/activate && python scripts/generate_og.py --samples-only --dry-run"
+description = "Show the translated sample entries without rendering"
+run = "source venv/bin/activate && python scripts/generate_og.py --samples-only --dry-run -v"
 
 [tasks.render]
 description = "Render all enabled entries (skip ones already in processed/)"
 run = "source venv/bin/activate && python scripts/generate_og.py"
 
 [tasks.render-force]
-description = "Re-render every entry, overwriting existing PNGs"
+description = "Re-render all JPEGs and refresh the local contact sheet"
 run = "source venv/bin/activate && python scripts/generate_og.py --force"
 
+[tasks.check]
+description = "Check all current input hashes and JPEG checksums without rendering"
+run = "venv/bin/python scripts/generate_og.py --check"
+
+[tasks.test]
+description = "Check card text, inputs, caching and the local CDN sync"
+run = "venv/bin/python -m unittest discover -s scripts -p 'test_*.py'"
+
 [tasks.clean]
-description = "Delete rendered output and tmpfiles"
-run = [
-    "rm -rf processed",
-    "find templates -name '.render-*.html' -delete",
-]
+description = "Delete local rendered output"
+run = "rm -rf processed"
 
 [tasks.clean-all]
 description = "Clean output AND venv"
-run = [
-    "rm -rf processed",
-    "rm -rf venv",
-    "find templates -name '.render-*.html' -delete 2>/dev/null || true",
-    "rm -f templates/fonts 2>/dev/null || true",
-]
+run = "rm -rf processed venv"

@@ -1,197 +1,99 @@
-# Open Graph image pipeline
+# Wheel of Heaven share cards
 
-Renders 1200x630 social-card JPEGs for every published page on
-`www.wheelofheaven.world`, across all 10 site languages. Each card uses the
-Bifrost design system — palette, typography, glassmorphic chip, claim-type
-badge — and reads its content from the site's TOML frontmatter.
-
-This is a sub-pipeline of `data-images/`. It uses its own venv (Playwright
-dependency) and renders into a dedicated `processed/og/` subtree.
+Meridian uses 1200 × 630 JPEGs for Open Graph and Twitter previews. This
+pipeline renders the cards locally from the same publication as the site.
+The Publishing section supplies its own cover.
 
 ## Quick start
 
-```bash
-# One-time setup: venv + Playwright Chromium download
+Keep `data-images`, `www.wheelofheaven.world` and `assets.wheelofheaven.world`
+side by side. Use the website's pinned `content` and `data/library` checkouts.
+The asset checkout needs `images/wiki` for the existing illustrations and
+`images/og` for a local sync. Work from `data-images/og`.
+
+```sh
 mise run setup
-
-# Render everything (incremental — hash-skips unchanged entries).
-# Uses the system Chrome channel; set OG_BROWSER_CHANNEL=chromium for the bundled browser.
-python scripts/generate_og.py
-
-# Push the rendered images to the CDN repo
-python scripts/sync_og_to_cdn.py --yes
-
-# Commit + push the assets repo to trigger Cloudflare Pages
-cd ../../assets.wheelofheaven.world
-git add images/og && git commit -m "Sync OG images" && git push
+mise run dry-run
+mise run samples
+mise run test
 ```
 
-Within ~30 seconds Cloudflare rebuilds and the images go live at
-`https://assets.wheelofheaven.world/images/og/{lang}/{section}/{slug}.jpg`.
+Open [contact-sheet.html](contact-sheet.html) after a render. It reads
+`processed/gallery.js` from the latest selection. Filter by language or
+section, search by title or path and open a card to view the actual file.
+The sample list in `manifest.yaml` points to real pages. All examples use
+current copy.
 
-## What gets rendered
-
-The renderer auto-discovers content by walking
-`../../www.wheelofheaven.world/content/{lang}/...`. For each non-draft
-markdown file it produces one OG image at:
-
-```
-processed/og/{lang}/{section}/{slug}.jpg
-```
-
-Where:
-- `{lang}` is `en` (no path prefix in content/) or one of `de`, `fr`, `es`,
-  `ru`, `ja`, `zh`, `zh-Hant`, `ko`, `he`. Hebrew renders right-to-left
-  in Frank Ruhl Libre.
-- `{section}` is the top-level dir under `content/{lang}/` (e.g. `wiki`,
-  `timeline`, `library`, `articles`, `news`). Top-level pages like
-  `about.md` map to `section="section"`. The homepage (`content/_index.md`)
-  maps to `section="default"`.
-- `{slug}` is `page.slug` from frontmatter, or `index` for `_index.md`.
-
-Section index pages and the homepage are auto-discovered too — they don't
-need manifest entries.
-
-Output is **JPEG quality 88**, ~100-125KB per image. At full saturation
-(~1500 pages × 9 langs) the tree is ~165MB.
-
-## Hash-skip incremental rendering
-
-Each rendered JPEG gets a `.hash` sidecar containing a SHA256 of the fields
-that affect output (title, summary, section_label, claim_type, lang, etc.).
-On re-run, entries whose hash matches the sidecar are skipped. A full
-re-render of 1500 pages takes ~70 minutes; an incremental run after a few
-title edits takes seconds.
-
-Use `--force` to bypass the sidecar and re-render everything. The hash covers
-content fields only, so a template or font change (such as the 2026-10-25 move
-from Jost to Firmament Sans) needs `--force` to reach existing images.
-
-## Chip i18n
-
-The section chip in the top-left is translated per language. Labels come
-from `www.wheelofheaven.world/config.toml`'s `[translations]` (default English)
-and `[languages.{lang}.translations]` blocks, keyed by `navbarWiki`,
-`navbarTimeline`, `navbarLibrary`, `navbarArticles`, `navbarNews`,
-`navbarSources`. Adding a new language to the site automatically picks up
-the chip text once those keys are translated.
-
-## EN→non-EN field cascade
-
-Some fields don't change by language — `author`, `publication_year`,
-`original_title`, `claim_type`, `zodiac_sign`, etc. If the localized
-frontmatter doesn't carry them but the EN entry does, the cascade fills
-them in. This avoids editors having to repeat "Raël · 1974" in every
-language file.
-
-The cascade runs **after** the manifest merge, so handcrafted values in
-`manifest.yaml` (which is EN-only) cascade to all other languages too.
-
-## Manifest overrides
-
-`manifest.yaml` is an override layer on top of auto-walked content. Entries
-keyed by `(lang, section, slug)` replace the auto-walked entry of the same
-key. Use it for:
-
-- Section-index pages where you want non-default titles/summaries (e.g.
-  the news index chip reading "NEWSROOM" instead of "DISPATCH").
-- Adding metadata the source frontmatter doesn't carry, like the library
-  book's author/year that then cascade to all languages.
-- Special pages with custom rendering (currently rare).
-
-Manifest entries default to `lang: en` if `lang` is omitted.
-
-## Templates
-
-| Template | Used for | Accent | Notes |
-|---|---|---|---|
-| `wiki.html.j2` | `/wiki/*` entries | cyan | Category in top-right |
-| `timeline.html.j2` | `/timeline/*` ages | yellow | Bifrost SVG zodiac glyph backdrop |
-| `library.html.j2` | `/library/*` books | mauve | Original title in italic subtitle |
-| `articles.html.j2` | `/articles/*` explainers | lavender | Date in top-right |
-| `news.html.j2` | `/news/*` dispatches | pink | Event date + "filed under" stripe |
-| `section.html.j2` | section index pages | mint | Centered, no claim badge |
-| `default.html.j2` | homepage / fallback | blue | Elevator-pitch composition |
-
-All inherit from `_base.html.j2`, which provides the cosmic background,
-glassmorphic chip, claim pill, and wordmark. Section accents come from
-`.og--{section}` CSS classes in `_base.css`.
-
-## CDN delivery
-
-Rendered files mirror to `assets.wheelofheaven.world/images/og/{lang}/...` via
-`scripts/sync_og_to_cdn.py`. The sync script is scoped to managed paths
-(`{lang}/{section}/{slug}.jpg` only) so pre-existing brand assets at the
-top of `images/og/` are left untouched.
-
-Cloudflare Pages serves from there with a 24h `must-revalidate` cache
-override on `/images/og/*` (set in the assets repo's `_headers`). This
-sits below the broader `/images/*` immutable rule so re-renders propagate
-within a day without needing hashed filenames or a manual purge.
-
-## Site integration
-
-`bifrost/templates/partials/seo.html` composes the per-page OG URL once
-and reuses it for `og:image`, `twitter:image`, schema image, and preload.
-Order of precedence:
-
-1. `page.extra.image` / `page.extra.header_image` — manual override
-2. Generated OG on the CDN: `{cdn_url}/images/og/{lang}/{section}/{slug}.jpg`
-3. `section.extra.image` (section-level override)
-4. Brand fallback (`brand/wheel-of-heaven.jpg`)
-
-Zola's `page.components` includes the language prefix for non-default
-languages (`["de", "wiki", "elohim"]`), so the composer strips it before
-reading the section. Top-level pages with a single component map to
-`section="section"` to match the renderer's output layout.
-
-## Operational loop
-
-When you change a page's title or summary on the site:
-
-```bash
-cd data-images/og
-python scripts/generate_og.py            # incremental: re-renders only changed pages
-python scripts/sync_og_to_cdn.py --yes   # mirror to assets repo
-cd ../../assets.wheelofheaven.world
-git add images/og && git commit -m "Sync OG images" && git push
+```sh
+venv/bin/python scripts/generate_og.py --only wiki/abraham
+venv/bin/python scripts/generate_og.py --only he/wiki/abraham
+venv/bin/python scripts/generate_og.py --only library/genesis-woh/lenses/1
+venv/bin/python scripts/generate_og.py --lang ja --dry-run -v
 ```
 
-Common one-offs:
+Use `--www` and `--assets` for non-sibling checkouts. Python 3.11 and the
+dependencies in `scripts/requirements.txt` are required. The renderer uses a
+temporary offline browser context. It tries Chrome first and falls back to
+Playwright Chromium. Set `OG_BROWSER_CHANNEL=chromium` to use the bundled
+browser directly. Install system fonts for the scripts being rendered,
+including East Asian scripts, before a full run.
 
-```bash
-# Render a single page (across all languages)
-python scripts/generate_og.py --only wiki/elohim
+## Layout and inputs
 
-# Render one language only
-python scripts/generate_og.py --lang en
+| Card | Content |
+|---|---|
+| Homepage | The question in `data/meridian.json` over the site's night sky |
+| Timeline | Chapter years from `extra.start_year` and `extra.end_year` plus a line symbol selected by the age slug |
+| Illustrated Wiki and author | Local copy of the published artwork, with a name in its original script where supplied |
+| Sources | Work title and optional subtitle on paper. The longest records get the full width |
+| Genesis chapters | Opening verse and reference from the published Hebrew chapter |
+| Other pages | Milky Way, localized title and an optional detail such as an edition or date |
 
-# Force re-render even with matching hashes
-python scripts/generate_og.py --force
+`data/meridian-og-names.json` in the website supplies the short original-script
+names used by both the cards and their alt text. Library titles and credits
+come from `data/library/<slug>/_meta.json` and `data/meridian-editions.json`.
+The renderer reads navigation labels from `config.toml` and the Writing
+heading from `data/meridian-reading.json`. Keep bibliographic titles as
+published. Summaries, claim labels and changing chapter totals stay with
+the page.
 
-# Preview the plan without rendering
-python scripts/generate_og.py --dry-run
+The shared template and CSS use the website's brand SVGs, photography and
+vendored fonts. The layout measures the text after the fonts and images load.
+It checks the headline, label, symbol and wordmark bounds, then checks the
+captured JPEG dimensions and the ink in the logo area. A failed card stops the
+run. A subsequent run uses the completed cards.
 
-# Preview the sync plan
-python scripts/sync_og_to_cdn.py --dry-run
+## Full build and verification
+
+```sh
+mise run render
+mise run check
+venv/bin/python scripts/sync_og_to_cdn.py --no-prune --dry-run
+venv/bin/python scripts/sync_og_to_cdn.py --no-prune
 ```
 
-## Design rationale
+`--check` verifies the input digest and the checksum of each expected JPEG
+without launching a browser. The digest covers rendered HTML, CSS, the fit
+script, vendored fonts, selected artwork and JPEG settings. Use `--force`
+after changing the browser, host fonts or capture implementation. Use
+`--jobs 1` through `--jobs 8` to adjust parallelism. The default is three.
 
-- **Per-section accent colors** mirror the claim-badge palette so the
-  site's visual vocabulary travels with the OG image (cyan / mauve /
-  yellow / lavender).
-- **Title in Space Grotesk** because Layer 2 in the Bifrost type system is
-  the framing layer — OG titles are by definition framing.
-- **Bifrost stripe at the top** — the same pastel rainbow used on the
-  landing page's `bifrost-bridge` motif.
-- **Glassmorphic chip** matches the navbar's blurred-translucent panel,
-  so the chip reads as "site chrome" rather than "decoration".
-- **Cosmic background** matches the landing-page cinematic register — deep
-  blue-black, sparse starlight, single warm accent in the upper-right
-  vignette.
-- **Claim pill in the footer** so the epistemic status is visible on
-  share cards. Cyan = direct, mauve = framework, yellow = inferred,
-  lavender = speculative.
-- **Voice**: copy in `manifest.yaml` and across the site is in the 2026-05
-  editorial register. No "knowledge base" / "lore" / "democratization".
+The sync copies JPEGs to the local assets checkout. `--no-prune` retains
+unrelated or earlier images during incremental work. Sidecars and the gallery
+remain local. Only consider deletion after reviewing a complete inventory.
+
+From `www.wheelofheaven.world`, compare the site with the candidate assets.
+
+```sh
+python3 scripts/build_meridian_og.py ../assets.wheelofheaven.world
+mise run build-prod
+mise exec -- uv run scripts/audit_meridian.py public --assets ../assets.wheelofheaven.world --strict
+```
+
+The full audit expects the **complete** CDN tree including audio and video.
+It also accepts a complete Git tree JSON inventory. Review the assets changes
+and deploy them before a website release that advertises new image paths.
+Neither generation nor sync publishes anything.
+
+See the [pipeline guide](https://docs.wheelofheaven.world/contributing/dev/og-image-pipeline/)
+for routing, overrides and troubleshooting.

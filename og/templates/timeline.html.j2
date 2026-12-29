@@ -1,11 +1,4 @@
-{% extends "_base.html.j2" %}
-{% block meta_line %}
-{% if date_range %}<span class="og__meta-line">{{ date_range | e }}</span>{% endif %}
-{% endblock %}
-
-{# Zodiac glyph SVGs — ported verbatim from bifrost/templates/macros/zodiac.html
-   so the OG image matches the icons used on the landing page and elsewhere
-   on the site. The viewBox stays 24x24; we scale it up via width/height. #}
+{# Keep the line symbols in sync with Meridian’s macros/zodiac.html. #}
 {% macro zodiac_icon(name, size) %}
 <svg xmlns="http://www.w3.org/2000/svg" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 {% if name == "aries" %}
@@ -51,25 +44,3 @@
 {% endif %}
 </svg>
 {% endmacro %}
-
-{% block body %}
-{# Timeline entries get an oversized age glyph behind the title in the accent
-   color. Prefer the bifrost SVG icon (zodiac_sign) for visual consistency
-   with the landing page; fall back to the unicode glyph if only `symbol` is
-   set. #}
-{% if zodiac_sign %}
-<div style="position: absolute; right: 56px; top: 50%; transform: translateY(-50%);
-            color: var(--c-accent); opacity: 0.22; pointer-events: none;
-            line-height: 0;">
-    {{ zodiac_icon(zodiac_sign, 380) }}
-</div>
-{% elif symbol %}
-<div style="position: absolute; right: 72px; top: 50%; transform: translateY(-50%);
-            font-family: 'IBM Plex Serif', serif; font-size: 320px; line-height: 1;
-            color: var(--c-accent); opacity: 0.18; user-select: none;">
-    {{ symbol }}
-</div>
-{% endif %}
-<h1 class="og__title">{{ title | e }}</h1>
-{% if summary %}<p class="og__summary">{{ summary | e }}</p>{% endif %}
-{% endblock %}

@@ -1,393 +1,224 @@
-/* Wheel of Heaven OG image base styles
- *
- * Bifrost design tokens + 1200x630 canvas. Each template @import's this and
- * adds its own .og--{section} class for the accent color and any layout
- * tweaks specific to the content type.
- *
- * Fonts are loaded from the www site's static/fonts/vendor tree via the
- * --fonts-dir base URL the renderer hands the page (see scripts/generate_og.py).
- */
-
-/* Layer 1 — primary reading: Firmament Sans 0.1, the site's body face
- * (scholarly Latin + Cyrillic), pinned to the same versioned vendor path
- * the website serves. */
+/* A 1200 × 630 artboard. The headline is measured between two fixed
+   clearances. The section label and brand never flow below the frame. */
 @font-face {
-    font-family: "Firmament Sans";
-    font-style: normal;
+    font-family: SpaceGrotesk;
+    font-weight: 700;
+    src: url("fonts/space-grotesk/space-grotesk-v21-latin-700.woff2") format("woff2");
+}
+@font-face {
+    font-family: Firmament;
     font-weight: 400;
     src: url("fonts/firmament-sans/0.1/FirmamentSans-Regular.woff2") format("woff2");
 }
 @font-face {
-    font-family: "Firmament Sans";
-    font-style: italic;
-    font-weight: 400;
-    src: url("fonts/firmament-sans/0.1/FirmamentSans-Italic.woff2") format("woff2");
-}
-@font-face {
-    font-family: "Firmament Sans";
-    font-style: normal;
+    font-family: Firmament;
     font-weight: 700;
     src: url("fonts/firmament-sans/0.1/FirmamentSans-Bold.woff2") format("woff2");
 }
 @font-face {
-    font-family: "Firmament Sans";
-    font-style: italic;
-    font-weight: 700;
-    src: url("fonts/firmament-sans/0.1/FirmamentSans-BoldItalic.woff2") format("woff2");
-}
-
-/* Layer 2 — structural / conceptual */
-@font-face {
-    font-family: SpaceGrotesk;
-    font-style: normal;
-    font-weight: 400;
-    src: url("fonts/space-grotesk/space-grotesk-v21-latin-regular.woff2") format("woff2");
-}
-@font-face {
-    font-family: SpaceGrotesk;
-    font-style: normal;
-    font-weight: 700;
-    src: url("fonts/space-grotesk/space-grotesk-v21-latin-700.woff2") format("woff2");
-}
-
-/* Layer 3 — citation / scholarly */
-@font-face {
-    font-family: "IBM Plex Serif";
-    font-style: normal;
-    font-weight: 400;
-    src: url("fonts/ibm-plex-serif/ibm-plex-serif-v20-latin-regular.woff2") format("woff2");
-}
-@font-face {
-    font-family: "IBM Plex Serif";
-    font-style: italic;
-    font-weight: 400;
-    src: url("fonts/ibm-plex-serif/ibm-plex-serif-v20-latin-italic.woff2") format("woff2");
-}
-
-/* Layer 4 — technical / metadata */
-@font-face {
-    font-family: iAWriterQuattroS;
-    font-style: normal;
+    font-family: Quattro;
     font-weight: 400;
     src: url("fonts/ia-writer-quattro/iAWriterQuattroS-Regular.woff2") format("woff2");
 }
 @font-face {
-    font-family: iAWriterQuattroS;
-    font-style: normal;
-    font-weight: 700;
-    src: url("fonts/ia-writer-quattro/iAWriterQuattroS-Bold.woff2") format("woff2");
+    font-family: Plex;
+    font-weight: 400;
+    src: url("fonts/ibm-plex-serif/ibm-plex-serif-v20-latin-regular.woff2") format("woff2");
 }
-
-/* Hebrew body/display companion — Miriam Libre, the face the site's Hebrew
- * locale reads in since 2026-10-24 (variable wght 400–700, Hebrew-only subset,
- * see theme-fonts/miriam-libre/README.md). Bounded to the Hebrew blocks so
- * Latin words inside Hebrew cards keep coming from Firmament Sans. */
 @font-face {
-    font-family: "Miriam Libre";
-    font-style: normal;
+    font-family: Plex;
+    font-weight: 400;
+    src: url("fonts/ibm-plex-serif/ibm-plex-serif-v20-latin-ext-regular.woff2") format("woff2");
+    unicode-range: U+0100-024F, U+1E00-1EFF;
+}
+@font-face {
+    font-family: Miriam;
     font-weight: 400 700;
     src: url("theme-fonts/miriam-libre/miriam-libre-hebrew.woff2") format("woff2");
-    unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+    unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+@font-face {
+    font-family: Biblical;
+    src: url("theme-fonts/noto-serif-hebrew/hebrew.woff2") format("woff2");
+    unicode-range: U+0590-05FF, U+FB1D-FB4F;
 }
 
-/* Hebrew citation face — Frank Ruhl Libre. Self-hosted, variable weight; the
- * fallback for the few Hebrew codepoints Miriam Libre lacks (sof pasuq,
- * cantillation). Mirrors the site-side stack in themes/bifrost/sass/base/_fonts.scss. */
-@font-face {
-    font-family: "Frank Ruhl Libre";
-    font-style: normal;
-    font-weight: 400 900;
-    src: url("theme-fonts/frank-ruhl-libre/frl-hebrew.woff2") format("woff2");
-    unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC,
-        U+FB1D-FB4F;
-}
-@font-face {
-    font-family: "Frank Ruhl Libre";
-    font-style: normal;
-    font-weight: 400 900;
-    src: url("theme-fonts/frank-ruhl-libre/frl-latin-ext.woff2") format("woff2");
-    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
-        U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
-        U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
-        U+A720-A7FF;
-}
-@font-face {
-    font-family: "Frank Ruhl Libre";
-    font-style: normal;
-    font-weight: 400 900;
-    src: url("theme-fonts/frank-ruhl-libre/frl-latin.woff2") format("woff2");
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
-        U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
-        U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
+* { box-sizing: border-box; margin: 0; }
 :root {
-    /* Bifrost palette — accents */
-    --c-yellow: #fbf8cc;
-    --c-yellow-100: #fefbe9;
-    --c-yellow-800: #8e8337;
-    --c-yellow-900: #5f5722;
-    --c-pink: #fde4cf;
-    --c-soft-pink: #ffcfd2;
-    --c-lavender: #f1c0e8;
-    --c-lavender-100: #fbefff;
-    --c-lavender-800: #7a4074;
-    --c-mauve: #cfbaf0;
-    --c-mauve-100: #f4effd;
-    --c-mauve-800: #4d3884;
-    --c-blue: #a3c4f3;
-    --c-cyan: #90dbf4;
-    --c-cyan-100: #e6faff;
-    --c-cyan-800: #176480;
-    --c-teal: #8eecf5;
-    --c-mint: #98f5e1;
-    --c-green: #b9fbc0;
-
-    /* Cosmic background */
-    --c-bg-0: #0a0e1a;
-    --c-bg-1: #111726;
-    --c-bg-2: #1a2236;
-
-    /* Text on dark */
-    --c-fg: #f4f1e8;
-    --c-fg-muted: #aab3c5;
-    --c-fg-dim: #6c7790;
-
-    /* Default section accent — overridden per template */
-    --c-accent: var(--c-cyan);
-    --c-accent-dim: rgba(144, 219, 244, 0.18);
+    --paper: #faf9f5;
+    --ink: #1b2328;
+    --bifrost: linear-gradient(90deg,#fde4cf,#f1c0e8,#cfbaf0,#a3c4f3,#90dbf4,#98f5e1,#b9fbc0);
 }
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-html, body {
-    width: 1200px;
-    height: 630px;
-    overflow: hidden;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-}
-
-body {
-    font-family: "Firmament Sans", system-ui, sans-serif;
-    color: var(--c-fg);
-    background: var(--c-bg-0);
+body { background: #081526; }
+.card {
     position: relative;
+    isolation: isolate;
+    inline-size: 1200px;
+    block-size: 630px;
+    color: var(--paper);
+    font: 400 40px/1.16 Firmament, Miriam, system-ui, sans-serif;
+    --gutter: 68px;
+    --title: 112;
+    --subtitle: 48;
+    --measure: 1064px;
 }
-
-/* Cosmic background — the photographic Milky Way image the rest of the site
- * uses as its hero backdrop. Symlinked into the templates dir at render time
- * as ./background.avif by generate_og.py. */
-.og__bg {
+.scene,
+.card::before {
     position: absolute;
     inset: 0;
-    background:
-        url("background.avif") center/cover no-repeat,
-        var(--c-bg-0);
-    z-index: 0;
-}
-
-/* Readability overlay: darken the photo for the title/summary band and add a
- * faint accent-tinted glow in the upper-right. The vertical ramp is near-clear
- * at the very top so the section chip's backdrop-filter has actual photo
- * detail to frost (instead of blurring a uniform dark layer). */
-.og__bg-overlay {
-    position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(ellipse 70% 55% at 80% 20%, var(--c-accent-dim) 0%, transparent 60%),
-        linear-gradient(
-            180deg,
-            rgba(10, 14, 26, 0.10) 0%,
-            rgba(10, 14, 26, 0.30) 20%,
-            rgba(10, 14, 26, 0.70) 55%,
-            rgba(10, 14, 26, 0.85) 100%
-        );
-    z-index: 1;
-}
-
-/* Bifrost — the rainbow bridge. Full-bleed brand stripe across the top edge
- * using the pastel palette. Sits above the overlay so it's never dimmed. */
-.og__bifrost {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 8px;
-    z-index: 3;
-    background: linear-gradient(
-        90deg,
-        var(--c-yellow)   0%,
-        var(--c-pink)    14%,
-        var(--c-lavender) 28%,
-        var(--c-mauve)   42%,
-        var(--c-blue)    56%,
-        var(--c-cyan)    70%,
-        var(--c-teal)    82%,
-        var(--c-mint)    91%,
-        var(--c-green)  100%
-    );
-}
-
-.og {
-    position: relative;
-    z-index: 2;
-    width: 1200px;
-    height: 630px;
-    padding: 64px 72px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-.og__head {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-}
-
-.og__section-chip {
-    font-family: iAWriterQuattroS, ui-monospace, monospace;
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--c-accent);
-    padding: 11px 18px;
-    border: 2px solid var(--c-accent);
-    border-radius: 5px;
-    line-height: 1;
-    /* Glassmorphism — matches the dark-theme navbar (.navbar bg + blur). */
-    background-color: rgba(27, 31, 34, 0.1);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-}
-
-.og__meta-line {
-    font-family: iAWriterQuattroS, ui-monospace, monospace;
-    font-size: 20px;
-    color: var(--c-fg-muted);
-    letter-spacing: 0.06em;
-}
-
-.og__title {
-    font-family: SpaceGrotesk, system-ui, sans-serif;
-    font-weight: 700;
-    font-size: 78px;
-    line-height: 1.06;
-    letter-spacing: -0.018em;
-    color: var(--c-fg);
-    /* Visual clamp — long titles drop to a smaller size via JS-free trick:
-     * we set a generous line-height and rely on the renderer's title-length
-     * check to demote .og--long titles to 60px. */
-    max-width: 1056px;
-}
-
-.og--long .og__title { font-size: 60px; line-height: 1.08; }
-.og--xlong .og__title { font-size: 48px; line-height: 1.12; }
-
-.og__summary {
-    font-family: "Firmament Sans", system-ui, sans-serif;
-    font-weight: 400;
-    font-size: 24px;
-    line-height: 1.4;
-    color: var(--c-fg-muted);
-    max-width: 880px;
-    margin-top: 20px;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.og__foot {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px;
-}
-
-.og__claim {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: iAWriterQuattroS, ui-monospace, monospace;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    padding: 8px 14px;
-    border-radius: 999px;
-    border: 1.5px solid currentColor;
-    line-height: 1;
-}
-.og__claim--direct      { color: var(--c-cyan); }
-.og__claim--framework   { color: var(--c-mauve); }
-.og__claim--inferred    { color: var(--c-yellow); }
-.og__claim--speculative { color: var(--c-lavender); }
-
-.og__wordmark {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    color: var(--c-fg);
-}
-
-.og__wordmark-mark {
-    display: inline-flex;
-    width: 60px;
-    height: 60px;
-    flex: 0 0 60px;
-}
-.og__wordmark-mark svg {
     width: 100%;
     height: 100%;
-    display: block;
+    object-fit: cover;
+    z-index: -2;
 }
+.card::before {
+    content: "";
+    z-index: -1;
+    background: linear-gradient(116deg, #080d1bd9, #10162591 61%, #10162536);
+}
+.card::after {
+    position: absolute;
+    content: "";
+    inset-inline-start: var(--gutter);
+    inset-block-start: 124px;
+    inline-size: 165px;
+    block-size: 8px;
+    background: var(--bifrost);
+}
+.label {
+    position: absolute;
+    inset-block-start: 66px;
+    inset-inline-start: var(--gutter);
+    max-width: var(--measure);
+    font: 400 32px/1.25 Quattro, Miriam, system-ui, sans-serif;
+    letter-spacing: .085em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.bounds {
+    position: absolute;
+    inset-block: 161px 142px;
+    inset-inline-start: var(--gutter);
+    width: var(--measure);
+    display: flex;
+    align-items: center;
+}
+.copy { width: 100%; }
+h1 {
+    font-family: SpaceGrotesk, Miriam, Firmament, system-ui, sans-serif;
+    font-size: calc(var(--title) * 1px);
+    letter-spacing: -.039em;
+    line-height: 1.05;
+    font-weight: 700;
+}
+h1, .detail {
+    text-wrap: balance;
+}
+:lang(ko) h1 { word-break: keep-all; }
+.card:is(:lang(ja),:lang(ko),:lang(zh),:lang(he)) h1 {
+    line-height: 1.16;
+    letter-spacing: -.015em;
+}
+.card:is(:lang(ja),:lang(ko),:lang(zh),:lang(he)) .label { letter-spacing: .025em; }
+.detail {
+    font: 400 calc(var(--subtitle) * 1px)/1.2 Plex, Biblical, Firmament, serif;
+    letter-spacing: -.016em;
+    margin-block-start: .44em;
+    font-variant-numeric: lining-nums;
+}
+/* The direction of an English title in Hebrew UI is still LTR.
+   Logical alignment is set from the card, not from its mixed-script line. */
+.card[dir="ltr"] .copy > * { text-align: left; }
+.card[dir="rtl"] .copy > * { text-align: right; }
+.brand {
+    display: flex;
+    position: absolute;
+    bottom: 48px;
+    left: 52px;
+    width: 476px;
+    height: 80px;
+    align-items: center;
+    gap: 11px;
+}
+.brand svg:first-child { width: 80px; height: 80px; }
+.brand svg:last-child { width: 378px; height: auto; }
+.card[dir="rtl"] .brand { right: 52px; left: auto; }
+.card[dir="rtl"] .label { inset-inline: auto; right: var(--gutter); }
+.standard .brand { inset-inline-start: auto; right: 52px; left: auto; }
+.standard[dir="rtl"] .brand { left: 52px; right: auto; }
+.standard:has(.label)::after {
+    inset: 0 0 auto;
+    width: 100%;
+}
+.standard:not(:has(.label)) .bounds { inset-block: 105px 140px; }
+.standard:not(:has(.label))::after { inset-block-start: 88px; }
 
-.og__wordmark-text {
-    display: inline-flex;
-    height: 42px;
-    color: var(--c-fg);
+.home {
+    --title: 110;
+    --measure: 920px;
 }
-.og__wordmark-text svg {
-    height: 100%;
-    width: auto;
-    display: block;
-}
+.home .brand { top: 52px; bottom: auto; }
+.home .bounds { inset-block: 147px 84px; }
+.home h1 { line-height: 1.02; }
+.home::before { background: linear-gradient(133deg,#081526c4,#0815267a 55%,#08152616); }
+.home::after { inset: auto 0 0; width: 100%; height: 10px; }
 
-/* Hebrew — title/summary read in the site's Hebrew companion pair: Miriam
- * Libre for Hebrew glyphs, Firmament Sans for Latin words inside the same
- * line (both @font-faces are unicode-range bounded), Frank Ruhl Libre for
- * the rare marks Miriam lacks. This mirrors $font-family-he-body in
- * themes/bifrost/sass/base/_typography.scss. Chip, meta line, and claim
- * pill fall through to Miriam Libre so navbar translations ("ויקי",
- * "מקורות") render in the same Hebrew face as the site's navigation.
- * Flexbox mirrors automatically under dir="rtl" — chip jumps to the right
- * edge, wordmark to the left — which matches the site's RTL behavior. */
-:lang(he) .og__title,
-:lang(he) .og__summary {
-    /* !important to beat the inline font-family set by news.html.j2 and
-     * library.html.j2 — we always want the site's Hebrew face here. */
-    font-family: "Miriam Libre", "Firmament Sans", "Frank Ruhl Libre", "Noto Serif Hebrew", "SBL Hebrew", sans-serif !important;
+.chapter { --title: 99; }
+.chapter::before { background: linear-gradient(#071525bc, #071525d6 55%, #071525a6); }
+.chapter::after { left: calc(50% - 82px); }
+.chapter .label {
+    left: 50%;
+    transform: translateX(-50%);
+    top: 48px;
+    font: 700 49px/1.2 SpaceGrotesk, sans-serif;
+    letter-spacing: -.024em;
+    text-transform: none;
+}
+.chapter .brand { left: calc(50% - 238px); }
+.card.chapter .copy h1 {
+    text-align: center;
+    font-family: Biblical, serif;
+    line-height: 1.53;
+    font-weight: 400;
     letter-spacing: 0;
 }
-:lang(he) .og__section-chip,
-:lang(he) .og__meta-line,
-:lang(he) .og__claim {
-    font-family: "Miriam Libre", iAWriterQuattroS, ui-monospace, monospace;
-    /* Caps + wide tracking are LTR typographic moves; Hebrew is
-     * unicameral, so flatten the tracking and drop the uppercase. */
-    text-transform: none;
-    letter-spacing: 0.04em;
-}
 
-/* Per-section accents */
-.og--wiki      { --c-accent: var(--c-cyan); --c-accent-dim: rgba(144, 219, 244, 0.18); }
-.og--timeline  { --c-accent: var(--c-yellow); --c-accent-dim: rgba(251, 248, 204, 0.16); }
-.og--library   { --c-accent: var(--c-mauve); --c-accent-dim: rgba(207, 186, 240, 0.18); }
-.og--articles  { --c-accent: var(--c-lavender); --c-accent-dim: rgba(241, 192, 232, 0.18); }
-.og--news      { --c-accent: var(--c-pink); --c-accent-dim: rgba(253, 228, 207, 0.18); }
-.og--sources   { --c-accent: var(--c-teal); --c-accent-dim: rgba(142, 236, 245, 0.16); }
-.og--section   { --c-accent: var(--c-mint); --c-accent-dim: rgba(152, 245, 225, 0.16); }
-.og--default   { --c-accent: var(--c-blue); --c-accent-dim: rgba(163, 196, 243, 0.16); }
+.timeline {
+    --title: 106;
+    --subtitle: 58;
+}
+.timeline.age { --measure: 700px; }
+.timeline::before { background: linear-gradient(108deg,#060e1dc9,#060e1d8c 60%,#060e1d25); }
+.timeline[dir="rtl"]::before, .home[dir="rtl"]::before { transform: scaleX(-1); }
+.sign {
+    position: absolute;
+    inset-inline-end: 66px;
+    top: 36px;
+    color: #ecf1f6;
+}
+.sign svg { display: block; stroke-width: 1.15; }
+
+.source, .portrait {
+    background: var(--paper);
+    color: var(--ink);
+}
+.source::before, .portrait::before { display: none; }
+.source { --title: 132; --subtitle: 46; --measure: 671px; }
+.source .scene, .portrait .scene {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+    width: 405px;
+    object-position: right center;
+}
+.source .bounds { inset-block: 150px 125px; }
+.source .brand { bottom: 34px; width: 452px; }
+.source .brand svg:first-child { width: 72px; height: 72px; }
+.source .brand svg:last-child { width: 352px; }
+.source.full .scene { display: none; }
+.source.full { --measure: 1064px; }
+.source.full::after { width: 248px; }
+.portrait { --measure: 497px; --gutter: 58px; --subtitle: 76; }
+.portrait .scene { width: 598px; object-position: 50% 38%; }
+.portrait .detail { line-height: 1.4; margin-block-start: .15em; letter-spacing: 0; }
+.portrait .brand { left: 42px; }
+.portrait[dir="rtl"] .brand { right: 42px; left: auto; }
